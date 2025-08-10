@@ -143,27 +143,59 @@ def create_assistant():
             "voice": {
                 "provider": voice_provider,
                 "voiceId": voice_id,
-                "stability": 0.9,
-                "similarityBoost": 0.8,
-                "style": 0.2,
+                "stability": 0.95,
+                "similarityBoost": 0.75,
+                "style": 0.0,
                 "useSpeakerBoost": False
             },
-            "backgroundSound": "off",
+            "backgroundSound": "none",
+            "backgroundDenoisingEnabled": True,
             "silenceTimeoutSeconds": 30,
             "maxDurationSeconds": 1800,
-            "backgroundDenoisingEnabled": True,
             "voicemailDetection": {
                 "enabled": True,
                 "machineDetectionTimeout": 30000
-            }
+            },
+            "recordingEnabled": False,
+            "endCallOnSilence": False,
+            "clientMessages": [],
+            "serverMessages": [],
+            "audioEncoding": "linear16",
+            "sampleRate": 24000
         }
         
         if voice_provider == "openai":
+            payload["voice"].update({
+                "inputAudioEncoding": "linear16",
+                "outputAudioEncoding": "linear16",
+                "inputSampleRate": 24000,
+                "outputSampleRate": 24000
+            })
             payload["transcriber"] = {
                 "provider": "deepgram",
                 "model": "nova-2",
-                "language": "en-US"
+                "language": "en-US",
+                "smartFormat": False,
+                "languageDetection": False,
+                "profanityFilter": False,
+                "redaction": False,
+                "punctuation": True,
+                "diarization": False,
+                "numerals": False,
+                "search": False,
+                "replace": False,
+                "keywords": []
             }
+            payload.update({
+                "analysisPlan": {
+                    "summaryPlan": {
+                        "enabled": False
+                    },
+                    "structuredDataPlan": {
+                        "enabled": False
+                    }
+                }
+            })
         
         logger.info(f"Creating assistant with payload: {payload}")
         response = requests.post("https://api.vapi.ai/assistant", headers=headers, json=payload)
