@@ -143,25 +143,15 @@ def create_assistant():
             "voice": {
                 "provider": voice_provider,
                 "voiceId": voice_id,
-                "stability": 0.95,
-                "similarityBoost": 0.75,
-                "style": 0.0,
                 "useSpeakerBoost": False
             },
-            "backgroundSound": "none",
+            "backgroundSound": "off",
             "backgroundDenoisingEnabled": True,
             "silenceTimeoutSeconds": 30,
             "maxDurationSeconds": 1800,
-            "voicemailDetection": {
-                "enabled": True,
-                "machineDetectionTimeout": 30000
-            },
             "recordingEnabled": False,
-            "endCallOnSilence": False,
             "clientMessages": [],
-            "serverMessages": [],
-            "audioEncoding": "linear16",
-            "sampleRate": 24000
+            "serverMessages": []
         }
         
         if voice_provider == "openai":
@@ -176,9 +166,6 @@ def create_assistant():
                 "model": "nova-2",
                 "language": "en-US",
                 "smartFormat": False,
-                "languageDetection": False,
-                "profanityFilter": False,
-                "redaction": False,
                 "punctuation": True,
                 "diarization": False,
                 "numerals": False,
